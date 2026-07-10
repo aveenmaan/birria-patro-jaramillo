@@ -118,17 +118,20 @@ function setOrderType(type) {
   });
   const pickupFields = document.getElementById("pickupFields");
   const deliveryFields = document.getElementById("deliveryFields");
+  const deliveryAddress = document.getElementById("deliveryAddress");
   const est = document.getElementById("orderEst");
   const payNote = document.querySelector(".pay-note span");
 
   if (type === "pickup") {
     pickupFields.style.display = "block";
     deliveryFields.style.display = "none";
+    if (deliveryAddress) deliveryAddress.required = false;
     est.innerHTML = "<strong>Ready in ~15 min</strong> · Pickup is free";
     payNote.textContent = "Pay at pickup — cash or card accepted at the counter.";
   } else {
     pickupFields.style.display = "none";
     deliveryFields.style.display = "block";
+    if (deliveryAddress) deliveryAddress.required = true;
     est.innerHTML = "<strong>35–50 min</strong> · Delivery is $5.99";
     payNote.textContent = "Pay at delivery — cash or card accepted from the driver.";
   }
@@ -226,6 +229,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
   document.getElementById("checkoutForm").addEventListener("submit", handleSubmit);
 
+  setOrderType(orderType); // ensure deliveryAddress isn't required on the default pickup view
   renderAll();
 
   try {
